@@ -1,0 +1,62 @@
+:root{--bg:#050208;--win:#17103d;--fg:#c9a6ff;--pink:#c9a6ff;--cyan:#c9a6ff;--lime:#c9a6ff;color-scheme:dark}
+*{box-sizing:border-box}
+body { text-shadow: 0 0 2px #e4d0ff, 0 0 10px #8b3dff; }
+#sky{position:fixed;inset:0;margin:0;overflow:hidden;color:#b9a8ff55;pointer-events:none;z-index:-1;font:14px/1.6 monospace}
+header,main{max-width:none;margin:0;padding:1.25rem clamp(1rem,4vw,4rem)}
+nav{display:flex;flex-wrap:wrap;gap:.75rem}
+a{color:var(--cyan)}
+nav a,.btn{border:2px solid;border-color:#fff #5b4bb0 #5b4bb0 #fff;background:var(--win);color:var(--fg);padding:.3rem .9rem;text-decoration:none;font:inherit;cursor:pointer}
+nav a[aria-current],nav a:hover,.btn:hover{background:var(--pink);color:var(--bg)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--lime)}
+h1{font:clamp(3rem,12vw,7rem)/1 VT323,monospace;margin:2rem 0 1rem;background:linear-gradient(#fff,var(--cyan) 45%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(4px 4px 0 #4a2fa8)}
+.window{background:var(--win);border:2px solid var(--pink);box-shadow:8px 8px 0 #000a;margin:0 0 2rem}
+.window h2{margin:0;padding:.2rem .75rem;background:linear-gradient(90deg,var(--pink),#8b6cff);color:var(--bg);font:1.4rem VT323,monospace;display:flex;justify-content:space-between}
+.window h2::after{content:"_ □ ×"}
+.window>div{padding:1rem 1.25rem}
+.grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+pre{color:var(--lime);overflow-x:auto}
+main { container-type: inline-size; }
+
+main pre, h1 pre {
+  --cols: 130;
+  font-size: min(14px, calc(100cqw / var(--cols) / 0.62));
+}
+main p { max-width: 70ch; }
+#trail { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+#lit { /* the glowing layer */
+  position: fixed; /* stays in place when you scroll */
+  inset: 0; /* covers the whole window */
+  z-index: -1; /* stays behind your content */
+  pointer-events: none; /* lets clicks pass through */
+  filter: drop-shadow(0 0 3px #e4d0ff) drop-shadow(0 0 8px #8b3dff); /* the glow */
+} /* ends the rule */
+
+.home pre { /* any ASCII art on the home page */
+  text-align: left; /* lines start at the same edge, so the drawing keeps its shape */
+  width: fit-content; /* the box is only as wide as the art */
+  max-width: 100%; /* never wider than the screen */
+  margin-inline: auto; /* centers the whole block instead of each line */
+} /* ends the rule */
+
+main.home { /* only affects the home page */
+  min-height: 100vh; /* at least as tall as the screen */
+  display: flex; /* lets us position the items inside */
+  flex-direction: column; /* stacks the name above the buttons */
+  justify-content: center; /* centers them top to bottom */
+  text-align: center; /* centers the text left to right */
+} /* ends the rule */
+
+.home nav { justify-content: center; } /* centers the row of buttons */
+.home h1 { margin: 0 0 1.5rem; } /* leaves a small gap between name and buttons */
+.home h1 pre { width: fit-content; margin-inline: auto; } /* centers ASCII art, if you use it */
+
+main.home { container-type: inline-size; } /* lets the art measure this area's width */
+.home h1 { background: none; color: var(--fg); filter: none; } /* removes the old gradient so the art is visible */
+.home h1 pre { /* your name art */
+  font-family: monospace; /* gives every character the same width */
+  font-size: min(16px, calc(100cqw / 152 / 0.62)); /* shrinks to fit about 152 characters */
+  line-height: 1.1; /* keeps the rows close together */
+} /* ends the rule */
+
+body.glitching #trail, body.glitching #lit { z-index: 10; } /* in front only while the transition plays */
+#fire { align-self: center; margin-top: 1.5rem; } /* centers the button below your links */

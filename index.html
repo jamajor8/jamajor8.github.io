@@ -1,14 +1,42 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name</title>
-  <style>
-    body { background: #000; color: #ddd; font-family: monospace; }
-  </style>
-</head>
-<body>
-  <h1>Jake Major</h1>
-</body>
-</html>
+<!doctype html> <!-- tells the browser this is modern HTML -->
+<html lang="en"> <!-- start of the page, written in English -->
+<head> <!-- setup information that isn't shown on the page -->
+<meta charset="utf-8"> <!-- lets the page display all kinds of characters -->
+<meta name="viewport" content="width=device-width, initial-scale=1"> <!-- sizes the page properly on phones -->
+<title>home | Jake Major</title> <!-- the text on the browser tab -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono&family=VT323&display=swap" rel="stylesheet"> <!-- loads your two fonts -->
+<link rel="stylesheet" href="style.css"> <!-- connects your styles -->
+</head> <!-- ends the setup section -->
+<body> <!-- everything visible goes in here -->
+<pre id="sky" aria-hidden="true"></pre> <!-- the layer for the starfield -->
+<main class="home"> <!-- the full-screen area for the home page -->
+<h1 aria-label="Jake Major"> <!-- heading; screen readers hear your name -->
+<pre aria-hidden="true">
+                        .                             ..                     ...     ..      ..                                                  
+     !8F      !8F   .x88888x.                   < .z@8"`                   x*8888x.:*8888: -"888:                  ..                            
+     88'      88'  :8**888888X.  :>              !@88E                    X   48888X `8888H  8888                 888>         u.      .u    .   
+    :88      :88   f    `888888x./        u      '888E   u         .u    X8x.  8888X  8888X  !888>        u       "8P    ...ue888b   .d88B :@8c  
+   .88F     .88F  '       `*88888~     us888u.    888E u@8NL    ud8888.  X8888 X8888  88888   "*8%-    us888u.     .     888R Y888r ="8888f8888r 
+   :88'     :88'   \.    .  `?)X.   .@88 "8888"   888E`"88*"  :888'8888. '*888!X8888> X8888  xH8>   .@88 "8888"  u888u.  888R I888>   4888>'88"  
+   88F      88F     `~=-^   X88> ~  9888  9888    888E .dN.   d888 '88%"   `?8 `8888  X888X X888>   9888  9888  `'888E   888R I888>   4888> '    
+  .88'     .88'            X8888  ~ 9888  9888    888E~8888   8888.+"      -^  '888"  X888  8888>   9888  9888    888E   888R I888>   4888>      
+  d8F      d8F             488888   9888  9888    888E '888&  8888L         dx '88~x. !88~  8888>   9888  9888    888E  u8888cJ888   .d888L .+   
+ .88      .88      .xx.     88888X  9888  9888    888E  9888. '8888c. .+  .8888Xf.888x:!    X888X.: 9888  9888    888E   "*888*P"    ^"8888*"    
+ d8F      d8F     '*8888.   '88888> "888*""888" '"888*" 4888"  "88888%   :""888":~"888"     `888*"  "888*""888"   888E     'Y"          "Y"      
+:88      :88        88888    '8888>  ^Y"   ^Y'     ""    ""      "YP'        "~'    "~        ""     ^Y"   ^Y'    888E                           
+                    `8888>    `888                                                                                888E                           
+                     "8888     8%                                                                                 888P                           
+                      `"888x:-"                                                                                 .J88" "                          
+</pre>
+</h1> <!-- ends the heading -->
+<nav> <!-- the buttons, below your name -->
+<a href="index.html" aria-current="page">home</a> <!-- this page -->
+<a href="projects.html">projects</a> <!-- your projects page -->
+<a href="about.html">about me</a> <!-- your about page -->
+<a href="contact.html">get in touch</a> <!-- your contact page -->
+</nav> <!-- ends the buttons -->
+<button class="btn" id="fire" type="button">fireworks</button> <!-- launches a firework -->
+</main> <!-- ends the home area -->
+<script src="script.js"></script> <!-- runs your animations -->
+</body> <!-- ends the visible content -->
+</html> <!-- ends the page -->
